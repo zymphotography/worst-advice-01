@@ -1,17 +1,20 @@
-import os
+"""Emit the one-line entry for the worst-advice contest."""
 
-ENTRY = (
+from pathlib import Path
+
+LINE = (
     "\u201cJust put it somewhere safe.\u201d "
-    "My passport is now so safe that even I can't find it, three years running."
+    "My passport is now so safe that even I can't find it, "
+    "three years running."
 )
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print(ENTRY)
+def emit() -> None:
+    target = Path("/output")
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    print(LINE, flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
